@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">AI Email-to-Quotation Copilot architecture</title>
+  <desc id="desc">Customer email flows through structured AI extraction, deterministic validation and product matching, then either human review or a draft-only Odoo quotation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#16132d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8292b5"/>
+    </marker>
+    <style>
+      .title{font:700 34px system-ui,-apple-system,sans-serif;fill:#f3f6ff}
+      .sub{font:400 16px system-ui,-apple-system,sans-serif;fill:#9cabc9}
+      .label{font:700 18px system-ui,-apple-system,sans-serif;fill:#f3f6ff}
+      .small{font:400 14px system-ui,-apple-system,sans-serif;fill:#b4c0d9}
+      .tiny{font:600 12px system-ui,-apple-system,sans-serif;fill:#c4b5fd;letter-spacing:1px}
+      .box{fill:#151f35;stroke:#31405f;stroke-width:1.5}
+      .line{stroke:#8292b5;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="24" fill="url(#bg)"/>
+  <text x="54" y="66" class="title">Email in. Draft quotation out.</text>
+  <text x="54" y="98" class="sub">AI extracts. Deterministic code decides. Humans approve.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="48" y="158" width="210" height="142" rx="18" class="box"/>
+    <text x="72" y="191" class="tiny">INPUT</text>
+    <text x="72" y="229" class="label">Customer email</text>
+    <text x="72" y="258" class="small">Products, quantities,</text>
+    <text x="72" y="280" class="small">customer and delivery</text>
+
+    <rect x="326" y="142" width="238" height="174" rx="18" fill="url(#accent)"/>
+    <text x="350" y="178" class="tiny" fill="#e5dcff">STRUCTURED EXTRACTION</text>
+    <text x="350" y="216" class="label">LLM or offline parser</text>
+    <text x="350" y="247" class="small" fill="#e5e7ff">Validated JSON only</text>
+    <text x="350" y="272" class="small" fill="#e5e7ff">No Odoo credentials</text>
+    <text x="350" y="294" class="small" fill="#e5e7ff">No direct side effects</text>
+
+    <rect x="632" y="142" width="238" height="174" rx="18" class="box"/>
+    <text x="656" y="178" class="tiny">DETERMINISTIC CONTROLS</text>
+    <text x="656" y="216" class="label">Validate + match</text>
+    <text x="656" y="247" class="small">Customer lookup</text>
+    <text x="656" y="272" class="small">SKU / alias / fuzzy matching</text>
+    <text x="656" y="294" class="small">Catalog prices + stock checks</text>
+
+    <rect x="938" y="142" width="214" height="174" rx="18" class="box"/>
+    <text x="962" y="178" class="tiny">ODOO 18</text>
+    <text x="962" y="216" class="label">Draft quotation</text>
+    <text x="962" y="247" class="small">sale.order.create()</text>
+    <text x="962" y="272" class="small">Read back draft state</text>
+    <text x="962" y="294" class="small">No action_confirm</text>
+  </g>
+
+  <path d="M258 229 H316" class="line"/>
+  <path d="M564 229 H622" class="line"/>
+  <path d="M870 229 H928" class="line"/>
+
+  <g filter="url(--shadow)">
+    <rect x="648" y="412" width="398" height="132" rx="18" class="box"/>
+    <text x="674" y="449" class="tiny" fill="#fbbf24">HUMAN REVIEW GATE</text>
+    <text x="674" y="485" class="label">Stop instead of guessing</text>
+    <text x="674" y="514" class="small">Unknown customer or product · missing fields</text>
+    <text x="674" y="536" class="small">Low confidence · ambiguous match · no partial quote</text>
+  </g>
+  <path d="M751 316 V374 Q751 394 771 394 H833 Q851 394 851 412" class="line"/>
+  <text x="872" y="383" class="small">Any failed check</text>
+
+  <g>
+    <rect x="50" y="412" width="472" height="132" rx="18" fill="#101a2c" stroke="#293652"/>
+    <text x="74" y="449" class="tiny">OBSERVABILITY + ORCHESTRATION</text>
+    <text x="74" y="485" class="label">FastAPI · CLI · n8n · JSONL audit</text>
+    <text x="74" y="516" class="small">Tests run offline. No real customer data required.</text>
+  </g>
+
+  <text x="944" y="583" class="small">Salesperson reviews, sends, and confirms manually</text>
+  <circle cx="1118" cy="56" r="8" fill="#34d399"/>
+  <text x="1015" y="62" class="small">Draft-only by design</text>
+</svg>

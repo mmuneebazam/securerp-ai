@@ -1,0 +1,17 @@
+[
+  {
+    "id": 201,
+    "name": "Ayesha Khan",
+    "email": "ayesha@example.com"
+  },
+  {
+    "id": 202,
+    "name": "Bilal Ahmed",
+    "email": "bilal@northwind.example"
+  },
+  {
+    "id": 203,
+    "name": "Sara Malik",
+    "email": "sara@contoso.example"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 101,
+    "name": "Ergonomic Office Chair",
+    "sku": "CHAIR-ERG-01",
+    "list_price": 249.0,
+    "currency": "USD",
+    "qty_available": 42,
+    "aliases": ["ergonomic chairs", "office chair", "ergonomic office chairs", "mesh office chair"]
+  },
+  {
+    "id": 102,
+    "name": "Electric Standing Desk",
+    "sku": "DESK-STD-02",
+    "list_price": 599.0,
+    "currency": "USD",
+    "qty_available": 12,
+    "aliases": ["standing desks", "electric desk", "height adjustable desk", "sit stand desk"]
+  },
+  {
+    "id": 103,
+    "name": "LED Desk Lamp",
+    "sku": "LAMP-LED-03",
+    "list_price": 49.0,
+    "currency": "USD",
+    "qty_available": 80,
+    "aliases": ["desk lamps", "led lamp", "office lamp", "led desk lamps"]
+  },
+  {
+    "id": 104,
+    "name": "27-inch 4K Monitor",
+    "sku": "MON-27-4K",
+    "list_price": 379.0,
+    "currency": "USD",
+    "qty_available": 24,
+    "aliases": ["4k monitor", "27 inch monitor", "27-inch monitor", "computer monitor"]
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "name": "AI Email to Draft Odoo Quotation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Run demo enquiry",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "email-body",
+              "name": "email_text",
+              "value": "Hi, please quote 20 ergonomic office chairs and 5 electric standing desks. My name is Ayesha Khan, email ayesha@example.com. Delivery to Lahore.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sample-email",
+      "name": "Sample customer email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8000/api/quotations/draft",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email_text: $json.email_text }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "quotation-service",
+      "name": "Extract + validate + create draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "draft-condition",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "draft_created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "draft-created",
+      "name": "Draft created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "result-summary",
+              "name": "summary",
+              "value": "=Draft {{ $json.quotation_name }} created for {{ $json.customer.name }}. Subtotal: {{ $json.currency }} {{ $json.subtotal }}. Review before sending.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "success-output",
+      "name": "Ready for salesperson",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "review-summary",
+              "name": "summary",
+              "value": "=Human review required: {{ $json.warnings.join('; ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "review-output",
+      "name": "Needs human review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 420]
+    }
+  ],
+  "connections": {
+    "Run demo enquiry": {
+      "main": [[{"node": "Sample customer email", "type": "main", "index": 0}]]
+    },
+    "Sample customer email": {
+      "main": [[{"node": "Extract + validate + create draft", "type": "main", "index": 0}]]
+    },
+    "Extract + validate + create draft": {
+      "main": [[{"node": "Draft created?", "type": "main", "index": 0}]]
+    },
+    "Draft created?": {
+      "main": [
+        [{"node": "Ready for salesperson", "type": "main", "index": 0}],
+        [{"node": "Needs human review", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
